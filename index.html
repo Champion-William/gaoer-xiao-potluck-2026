@@ -208,7 +208,7 @@ function render() {
            <span><span class="who">${esc(x.name)}</span><br><span class="dish">${esc(x.dish)}</span></span>
          </div>`).join('')}</div>`
       : '<div class="empty">還沒有人登記這一類，快來搶第一個！</div>';
-    return `<div class="group"><h3><span class="gt">${cat.icon} ${cat.name}</span><span class="n">${items.length}／${cat.limit} 名・剩 ${remaining(cat)} 名</span></h3>${rows}</div>`;
+    return `<div class="group"><h3><span class="gt">${cat.icon} ${cat.name}</span><span class="n">${items.length}／${cat.limit} 名</span></h3>${rows}</div>`;
   }).join('');
 }
 
