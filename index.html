@@ -163,6 +163,7 @@ const CATS = [
   { name: '飲料類', icon: '🥤', desc: '請帶大瓶裝，讓全班都喝得到。', limit: 4 }
 ];
 let state = { counts: {}, list: [] };
+let loaded = false;
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -172,6 +173,13 @@ function remaining(cat) {
 }
 
 function render() {
+  if (!loaded) {
+    $('cats').innerHTML = '<div class="empty" style="grid-column:1/-1">名額載入中…</div>';
+    $('choices').innerHTML = '<div class="empty" style="grid-column:1/-1">名額載入中…</div>';
+    $('total').textContent = '載入中…';
+    $('list').innerHTML = '<div class="empty">名單載入中…</div>';
+    return;
+  }
   $('cats').innerHTML = CATS.map(cat => {
     const used = state.counts[cat.name] || 0;
     const left = remaining(cat);
@@ -216,7 +224,7 @@ async function load() {
   try {
     const res = await fetch(API, { cache: 'no-store' });
     const data = await res.json();
-    if (data && data.ok) { state = data; render(); }
+    if (data && data.ok) { state = data; loaded = true; render(); }
   } catch (e) { /* keep last state */ }
 }
 
@@ -247,7 +255,7 @@ $('form').addEventListener('submit', async e => {
       body: JSON.stringify({ seat, name, category, dish })
     });
     const data = await res.json();
-    if (data.counts) { state = data; render(); }
+    if (data.counts) { state = data; loaded = true; render(); }
     if (data.ok) {
       showMsg(`登記成功！${seat} 號 ${name} 帶「${dish}」，已經出現在下面的菜單裡了。`, true);
       $('form').reset();
