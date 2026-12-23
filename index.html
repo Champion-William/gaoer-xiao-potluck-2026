@@ -87,11 +87,13 @@
   .msg{display:none; margin-top:16px; padding:14px 18px; border-radius:14px; font-weight:700}
   .msg.ok{display:block; background:#e7f5ec; color:var(--green); border:1px solid #bfe3cd}
   .msg.err{display:block; background:#fdecec; color:#9b2226; border:1px solid #f5c6c6}
-  .list-head{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
+  .list-head{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+  #list-panel .sub{margin:10px 0 4px}
   .count-pill{background:#fdf3e3; color:#9a3412; font-weight:800; border-radius:999px; padding:3px 14px; font-size:14px}
   .group{margin-top:20px}
   .group h3{margin:0 0 10px; font-size:18px; display:flex; align-items:center; gap:9px}
-  .group h3 .n{font-size:13px; color:var(--muted); font-weight:700}
+  .group h3 .gt{flex:1; min-width:0}
+  .group h3 .n{font-size:13px; color:var(--muted); font-weight:700; white-space:nowrap; text-align:right}
   .rows{display:grid; grid-template-columns:repeat(2,1fr); gap:10px}
   .row{display:flex; align-items:center; gap:12px; background:#fffdf9; border:1px solid var(--line); border-radius:15px; padding:11px 15px}
   .seat{flex:0 0 auto; width:38px; height:38px; border-radius:12px; background:#fff1de; color:#9a3412; font-weight:800; display:grid; place-items:center; font-size:15px}
@@ -206,7 +208,7 @@ function render() {
            <span><span class="who">${esc(x.name)}</span><br><span class="dish">${esc(x.dish)}</span></span>
          </div>`).join('')}</div>`
       : '<div class="empty">還沒有人登記這一類，快來搶第一個！</div>';
-    return `<div class="group"><h3>${cat.icon} ${cat.name} <span class="n">${items.length}／${cat.limit} 名・剩 ${remaining(cat)} 名</span></h3>${rows}</div>`;
+    return `<div class="group"><h3><span class="gt">${cat.icon} ${cat.name}</span><span class="n">${items.length}／${cat.limit} 名・剩 ${remaining(cat)} 名</span></h3>${rows}</div>`;
   }).join('');
 }
 
