@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>高二孝班 2026 年終一人一菜聚餐登記</title>
-<meta name="description" content="高二孝班 2026 年終一人一菜聚餐登記：座號、姓名、類別、餐點名稱，每人準備約 3～5 人份。">
+<meta name="description" content="高二孝班 2026 年終一人一菜聚餐登記：即時名額、公開名單，每人準備約 3～5 人份。">
 <style>
   :root{
     --bg:#fff8ef; --ink:#33241a; --muted:#7a6555; --card:#ffffff;
-    --red:#c2410c; --orange:#ea7a28; --gold:#f2b544; --green:#3f7d4e;
+    --red:#c2410c; --orange:#ea7a28; --gold:#f2b544; --green:#2f7d4f;
     --line:#f0ddc8; --shadow:0 18px 45px rgba(120,62,20,.14);
   }
   *{box-sizing:border-box}
@@ -28,27 +28,13 @@
     color:#fff7ea; background:linear-gradient(135deg,#7c2d12 0%,#b45309 48%,#d97706 100%);
     box-shadow:var(--shadow);
   }
-  .hero::after{
-    content:""; position:absolute; right:-70px; top:-70px; width:280px; height:280px; border-radius:50%;
-    border:38px solid rgba(255,255,255,.13);
-  }
-  .hero::before{
-    content:""; position:absolute; right:90px; bottom:-120px; width:220px; height:220px; border-radius:50%;
-    background:rgba(255,214,140,.20);
-  }
-  .badge{
-    display:inline-block; position:relative; z-index:1; padding:5px 14px; border-radius:999px;
-    background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.35);
-    font-size:14px; font-weight:700; letter-spacing:.14em;
-  }
-  h1{position:relative; z-index:1; margin:18px 0 10px; font-size:clamp(32px,6vw,56px); line-height:1.18; letter-spacing:.01em}
+  .hero::after{content:""; position:absolute; right:-70px; top:-70px; width:280px; height:280px; border-radius:50%; border:38px solid rgba(255,255,255,.13)}
+  .hero::before{content:""; position:absolute; right:90px; bottom:-120px; width:220px; height:220px; border-radius:50%; background:rgba(255,214,140,.20)}
+  .badge{display:inline-block; position:relative; z-index:1; padding:5px 14px; border-radius:999px; background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.35); font-size:14px; font-weight:700; letter-spacing:.14em}
+  h1{position:relative; z-index:1; margin:18px 0 10px; font-size:clamp(32px,6vw,56px); line-height:1.18}
   .hero p{position:relative; z-index:1; margin:0; max-width:640px; font-size:clamp(16px,2.4vw,19px); color:#ffe9c9}
-  .hero .cta{
-    position:relative; z-index:1; display:inline-block; margin-top:26px; padding:13px 28px; border-radius:999px;
-    background:#fff7ea; color:#9a3412; font-weight:800; text-decoration:none; font-size:17px;
-    box-shadow:0 10px 24px rgba(0,0,0,.18); transition:transform .15s ease, box-shadow .15s ease;
-  }
-  .hero .cta:hover{transform:translateY(-2px); box-shadow:0 14px 28px rgba(0,0,0,.22)}
+  .hero .cta{position:relative; z-index:1; display:inline-block; margin-top:26px; padding:13px 28px; border-radius:999px; background:#fff7ea; color:#9a3412; font-weight:800; text-decoration:none; font-size:17px; box-shadow:0 10px 24px rgba(0,0,0,.18); transition:transform .15s ease}
+  .hero .cta:hover{transform:translateY(-2px)}
   .tips{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:22px 0}
   .tip{background:var(--card); border:1px solid var(--line); border-radius:20px; padding:18px 20px; box-shadow:0 8px 24px rgba(120,62,20,.07)}
   .tip b{display:block; font-size:17px; margin-bottom:2px}
@@ -56,36 +42,66 @@
   h2{font-size:clamp(23px,3.6vw,30px); margin:34px 0 6px}
   .sub{color:var(--muted); margin:0 0 18px}
   .cats{display:grid; grid-template-columns:repeat(2,1fr); gap:16px}
-  .cat{
-    background:var(--card); border:1px solid var(--line); border-radius:24px; padding:22px;
-    box-shadow:0 10px 28px rgba(120,62,20,.08); display:flex; gap:16px; align-items:flex-start;
-  }
-  .icon{
-    flex:0 0 54px; width:54px; height:54px; border-radius:17px; display:grid; place-items:center;
-    font-size:27px; background:#fff1de;
-  }
+  .cat{background:var(--card); border:1px solid var(--line); border-radius:24px; padding:22px; box-shadow:0 10px 28px rgba(120,62,20,.08); display:flex; gap:16px; align-items:flex-start}
+  .cat.full{opacity:.62}
+  .icon{flex:0 0 54px; width:54px; height:54px; border-radius:17px; display:grid; place-items:center; font-size:27px; background:#fff1de}
   .cat h3{margin:2px 0 4px; font-size:20px}
   .cat p{margin:0; color:var(--muted); font-size:15px}
-  .limit{
-    margin-left:auto; flex:0 0 auto; text-align:center; border-radius:16px; padding:8px 12px;
-    background:#fdf3e3; color:#9a3412; font-weight:800; line-height:1.25;
-  }
+  .bar{height:9px; border-radius:99px; background:#f6e7d2; margin-top:12px; overflow:hidden; min-width:150px}
+  .bar i{display:block; height:100%; width:0; border-radius:99px; background:linear-gradient(90deg,var(--gold),var(--orange)); transition:width .5s ease}
+  .limit{margin-left:auto; flex:0 0 auto; text-align:center; border-radius:16px; padding:8px 12px; background:#fdf3e3; color:#9a3412; font-weight:800; line-height:1.25; min-width:76px}
   .limit small{display:block; font-weight:600; color:var(--muted); font-size:12px}
   .limit strong{font-size:22px}
-  .form-card{
-    margin-top:18px; background:var(--card); border:1px solid var(--line); border-radius:28px;
-    box-shadow:var(--shadow); overflow:hidden;
+  .limit.soldout{background:#f3e2e2; color:#9b2226}
+  .panel{margin-top:18px; background:var(--card); border:1px solid var(--line); border-radius:28px; box-shadow:var(--shadow); padding:26px clamp(20px,4vw,34px) 30px}
+  .panel h2{margin:0 0 4px}
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:14px}
+  label.f{display:block; font-weight:700; font-size:15px}
+  label.f span{display:block; margin-bottom:6px}
+  input[type=text], input[type=number]{
+    width:100%; padding:13px 15px; border:1.5px solid var(--line); border-radius:14px; font-size:17px;
+    font-family:inherit; background:#fffdf9; color:var(--ink); outline:none; transition:border-color .15s, box-shadow .15s;
   }
-  .form-head{padding:24px clamp(20px,4vw,34px) 6px}
-  .form-head h2{margin:0 0 4px}
-  iframe{width:100%; height:980px; border:0; display:block; background:#fff}
-  .fallback{padding:0 clamp(20px,4vw,34px) 26px; color:var(--muted); font-size:15px}
-  .fallback a{color:var(--red); font-weight:700}
+  input:focus{border-color:var(--orange); box-shadow:0 0 0 4px rgba(234,122,40,.15)}
+  .choices{display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:8px}
+  .choice{position:relative}
+  .choice input{position:absolute; opacity:0; inset:0; cursor:pointer}
+  .choice .box{
+    border:1.5px solid var(--line); border-radius:16px; padding:14px 16px; background:#fffdf9;
+    display:flex; justify-content:space-between; align-items:center; gap:10px; transition:all .15s;
+  }
+  .choice .box b{font-size:16px}
+  .choice .left{font-size:13px; color:var(--muted); font-weight:700; white-space:nowrap}
+  .choice input:checked + .box{border-color:var(--orange); background:#fff3e2; box-shadow:0 0 0 4px rgba(234,122,40,.14)}
+  .choice input:disabled{cursor:not-allowed}
+  .choice input:disabled + .box{opacity:.5; background:#f7f0e8}
+  .submit{
+    width:100%; margin-top:22px; padding:16px; border:0; border-radius:16px; cursor:pointer;
+    background:linear-gradient(135deg,#c2410c,#ea7a28); color:#fff; font-size:18px; font-weight:800;
+    font-family:inherit; box-shadow:0 12px 26px rgba(194,65,12,.28); transition:transform .15s, opacity .15s;
+  }
+  .submit:hover:not(:disabled){transform:translateY(-2px)}
+  .submit:disabled{opacity:.55; cursor:wait}
+  .msg{display:none; margin-top:16px; padding:14px 18px; border-radius:14px; font-weight:700}
+  .msg.ok{display:block; background:#e7f5ec; color:var(--green); border:1px solid #bfe3cd}
+  .msg.err{display:block; background:#fdecec; color:#9b2226; border:1px solid #f5c6c6}
+  .list-head{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
+  .count-pill{background:#fdf3e3; color:#9a3412; font-weight:800; border-radius:999px; padding:3px 14px; font-size:14px}
+  .group{margin-top:20px}
+  .group h3{margin:0 0 10px; font-size:18px; display:flex; align-items:center; gap:9px}
+  .group h3 .n{font-size:13px; color:var(--muted); font-weight:700}
+  .rows{display:grid; grid-template-columns:repeat(2,1fr); gap:10px}
+  .row{display:flex; align-items:center; gap:12px; background:#fffdf9; border:1px solid var(--line); border-radius:15px; padding:11px 15px}
+  .seat{flex:0 0 auto; width:38px; height:38px; border-radius:12px; background:#fff1de; color:#9a3412; font-weight:800; display:grid; place-items:center; font-size:15px}
+  .row .who{font-weight:700}
+  .row .dish{color:var(--muted); font-size:15px}
+  .empty{color:var(--muted); background:#fffdf9; border:1.5px dashed var(--line); border-radius:15px; padding:16px; text-align:center}
+  .refresh{margin-left:auto; border:1.5px solid var(--line); background:#fff; border-radius:999px; padding:7px 16px; font-family:inherit; font-weight:700; color:#9a3412; cursor:pointer; font-size:14px}
+  .refresh:hover{background:#fff3e2}
   footer{text-align:center; color:var(--muted); font-size:14px; margin-top:34px}
   @media (max-width:720px){
     .tips{grid-template-columns:1fr}
-    .cats{grid-template-columns:1fr}
-    iframe{height:1080px}
+    .cats,.grid,.choices,.rows{grid-template-columns:1fr}
     .cat{padding:18px}
   }
 </style>
@@ -100,50 +116,157 @@
   </section>
 
   <section class="tips" aria-label="登記提醒">
-    <div class="tip"><b>填座號＋姓名</b><span>登記時請留下座號、姓名和餐點名稱。</span></div>
+    <div class="tip"><b>即時名額</b><span>有人登記，剩餘名額馬上變少；額滿的類別不能再選。</span></div>
     <div class="tip"><b>份量 3～5 人份</b><span>不用準備太多，大家分著吃剛剛好。</span></div>
     <div class="tip"><b>冷掉也好吃</b><span>優先選放涼了也美味、好分食的餐點。</span></div>
   </section>
 
   <h2>四個類別，挑一個你拿手的</h2>
-  <p class="sub">每個類別都有名額上限，登記前先想好要帶什麼，避免跟同學重複喔。</p>
+  <p class="sub">先看大家都帶什麼，避免跟同學重複喔。名額即時更新。</p>
+  <section class="cats" id="cats" aria-label="餐點類別與剩餘名額"></section>
 
-  <section class="cats" aria-label="餐點類別">
-    <article class="cat">
-      <div class="icon" aria-hidden="true">🍚</div>
-      <div><h3>主食類</h3><p>炒飯、炒麵、壽司、飯糰、披薩……能填飽肚子的都算。</p></div>
-      <div class="limit"><small>限</small><strong>14</strong><small>名</small></div>
-    </article>
-    <article class="cat">
-      <div class="icon" aria-hidden="true">🍗</div>
-      <div><h3>熟食／炸物類／湯品</h3><p>炸雞、滷味、鹹酥雞、熱湯……聚餐的主力擔當。</p></div>
-      <div class="limit"><small>限</small><strong>14</strong><small>名</small></div>
-    </article>
-    <article class="cat">
-      <div class="icon" aria-hidden="true">🍰</div>
-      <div><h3>點心／水果類</h3><p>蛋糕、餅乾、水果、布丁……飯後來一點甜的。</p></div>
-      <div class="limit"><small>限</small><strong>8</strong><small>名</small></div>
-    </article>
-    <article class="cat">
-      <div class="icon" aria-hidden="true">🥤</div>
-      <div><h3>飲料類</h3><p>請帶大瓶裝，讓全班都喝得到。</p></div>
-      <div class="limit"><small>限</small><strong>4</strong><small>名</small></div>
-    </article>
+  <section class="panel" id="register">
+    <h2>登記</h2>
+    <p class="sub">填好座號、姓名、類別和餐點名稱，送出就完成。一個座號只能登記一次。</p>
+    <form id="form" novalidate>
+      <div class="grid">
+        <label class="f"><span>座號</span><input type="number" id="seat" inputmode="numeric" min="1" max="99" placeholder="例如：12" required></label>
+        <label class="f"><span>姓名</span><input type="text" id="name" placeholder="你的名字" required></label>
+      </div>
+      <label class="f" style="margin-top:18px"><span>類別（括號裡是剩餘名額）</span></label>
+      <div class="choices" id="choices"></div>
+      <label class="f" style="margin-top:18px"><span>餐點名稱</span><input type="text" id="dish" placeholder="例如：炒米粉、炸雞、提拉米蘇…" required></label>
+      <button class="submit" id="submit" type="submit">送出登記</button>
+      <div class="msg" id="msg" role="status"></div>
+    </form>
   </section>
 
-  <section class="form-card" id="register">
-    <div class="form-head">
-      <h2>登記表單</h2>
-      <p class="sub">填好座號、姓名、類別和餐點名稱，按下提交就完成登記。</p>
+  <section class="panel" id="list-panel">
+    <div class="list-head">
+      <h2>已經登記的菜單</h2>
+      <span class="count-pill" id="total">載入中…</span>
+      <button class="refresh" id="refresh" type="button">重新整理</button>
     </div>
-    <iframe title="高二孝班2026年終一人一菜聚餐登記表單" loading="lazy"
-      src="https://docs.google.com/forms/d/e/1FAIpQLSfTPdmxommIdJWcvPRI6J_PGX_ZERmotZM7bjej-Bn1BNMhTQ/viewform?embedded=true"></iframe>
-    <p class="fallback">表單沒有顯示嗎？直接開
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfTPdmxommIdJWcvPRI6J_PGX_ZERmotZM7bjej-Bn1BNMhTQ/viewform" target="_blank" rel="noopener">登記表單</a>
-      也可以。</p>
+    <p class="sub">大家帶什麼都看得到，選餐點前先來這裡逛一圈。</p>
+    <div id="list"><div class="empty">名單載入中…</div></div>
   </section>
 
   <footer>高二孝班 2026 年終一人一菜聚餐・期待大家的手路菜</footer>
 </main>
+
+<script>
+const API = 'https://script.google.com/macros/s/AKfycbwmroz0SuUIkShwtiaLx8BPOOwUq3PcgcVmng4M9ocepEMfhqKUWKjZBt5knQQWKS8p/exec';
+const CATS = [
+  { name: '主食類', icon: '🍚', desc: '炒飯、炒麵、壽司、飯糰、披薩……能填飽肚子的都算。', limit: 14 },
+  { name: '熟食／炸物類／湯品', icon: '🍗', desc: '炸雞、滷味、鹹酥雞、熱湯……聚餐的主力擔當。', limit: 14 },
+  { name: '點心／水果類', icon: '🍰', desc: '蛋糕、餅乾、水果、布丁……飯後來一點甜的。', limit: 8 },
+  { name: '飲料類', icon: '🥤', desc: '請帶大瓶裝，讓全班都喝得到。', limit: 4 }
+];
+let state = { counts: {}, list: [] };
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function remaining(cat) {
+  return Math.max(0, cat.limit - (state.counts[cat.name] || 0));
+}
+
+function render() {
+  $('cats').innerHTML = CATS.map(cat => {
+    const used = state.counts[cat.name] || 0;
+    const left = remaining(cat);
+    const pct = Math.min(100, Math.round(used / cat.limit * 100));
+    return `<article class="cat${left === 0 ? ' full' : ''}">
+      <div class="icon" aria-hidden="true">${cat.icon}</div>
+      <div style="flex:1">
+        <h3>${cat.name}</h3><p>${cat.desc}</p>
+        <div class="bar"><i style="width:${pct}%"></i></div>
+        <p style="margin-top:6px">已登記 ${used}／${cat.limit} 名</p>
+      </div>
+      <div class="limit${left === 0 ? ' soldout' : ''}">
+        ${left === 0 ? '<small>已</small><strong>額滿</strong>' : `<small>還剩</small><strong>${left}</strong><small>名</small>`}
+      </div>
+    </article>`;
+  }).join('');
+
+  const chosen = document.querySelector('input[name=category]:checked')?.value;
+  $('choices').innerHTML = CATS.map(cat => {
+    const left = remaining(cat);
+    return `<label class="choice">
+      <input type="radio" name="category" value="${cat.name}" ${left === 0 ? 'disabled' : ''} ${chosen === cat.name && left > 0 ? 'checked' : ''}>
+      <span class="box"><b>${cat.icon} ${cat.name}</b><span class="left">${left === 0 ? '已額滿' : '剩 ' + left + ' 名'}</span></span>
+    </label>`;
+  }).join('');
+
+  $('total').textContent = `共 ${state.list.length} 人登記`;
+  $('list').innerHTML = CATS.map(cat => {
+    const items = state.list.filter(x => x.category === cat.name)
+      .sort((a, b) => (parseInt(a.seat) || 0) - (parseInt(b.seat) || 0));
+    const rows = items.length
+      ? `<div class="rows">${items.map(x => `<div class="row">
+           <span class="seat">${esc(x.seat)}</span>
+           <span><span class="who">${esc(x.name)}</span><br><span class="dish">${esc(x.dish)}</span></span>
+         </div>`).join('')}</div>`
+      : '<div class="empty">還沒有人登記這一類，快來搶第一個！</div>';
+    return `<div class="group"><h3>${cat.icon} ${cat.name} <span class="n">${items.length}／${cat.limit} 名・剩 ${remaining(cat)} 名</span></h3>${rows}</div>`;
+  }).join('');
+}
+
+async function load() {
+  try {
+    const res = await fetch(API, { cache: 'no-store' });
+    const data = await res.json();
+    if (data && data.ok) { state = data; render(); }
+  } catch (e) { /* keep last state */ }
+}
+
+function showMsg(text, ok) {
+  const m = $('msg');
+  m.textContent = text;
+  m.className = 'msg ' + (ok ? 'ok' : 'err');
+  m.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const seat = $('seat').value.trim();
+  const name = $('name').value.trim();
+  const dish = $('dish').value.trim();
+  const category = document.querySelector('input[name=category]:checked')?.value;
+  if (!seat || !name || !dish || !category) {
+    showMsg('請填好座號、姓名、類別和餐點名稱喔。', false);
+    return;
+  }
+  const btn = $('submit');
+  btn.disabled = true;
+  btn.textContent = '登記中…';
+  try {
+    const res = await fetch(API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ seat, name, category, dish })
+    });
+    const data = await res.json();
+    if (data.counts) { state = data; render(); }
+    if (data.ok) {
+      showMsg(`登記成功！${seat} 號 ${name} 帶「${dish}」，已經出現在下面的菜單裡了。`, true);
+      $('form').reset();
+      render();
+    } else {
+      showMsg(data.error || '登記失敗，請再試一次。', false);
+    }
+  } catch (err) {
+    showMsg('連線好像有點問題，請檢查網路後再試一次。', false);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '送出登記';
+  }
+});
+
+$('refresh').addEventListener('click', load);
+render();
+load();
+setInterval(load, 30000);
+</script>
 </body>
 </html>
